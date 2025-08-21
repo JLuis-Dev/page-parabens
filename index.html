@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Dia dos Namorados</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            /* Rosa claro para um toque romântico */
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            overflow: hidden;
+            /* Evita a barra de rolagem */
+        }
+
+        .card-container {
+            perspective: 1000px;
+            /* Adiciona a perspectiva para o efeito 3D */
+        }
+
+        .card {
+            width: 500px;
+            height: 650px;
+            position: relative;
+            transform-style: preserve-3d;
+            /* Permite que o elemento tenha filhos com 3D */
+            transition: transform 0.8s;
+            /* Suaviza a transição da virada */
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            /* Sombra para profundidade */
+        }
+
+        .card.is-flipped {
+            transform: rotateY(180deg);
+            /* Vira o cartão */
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            /* Esconde a face traseira quando ela está virada */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 10px;
+        }
+
+        .card-front {
+            background-color: #ffb6c1;
+            /* Rosa choque */
+        }
+
+        .card-back {
+            /* background-color: #fff; */
+            /* background: url(WhatsApp\ Image\ 2025-08-20\ at\ 20.30.36.jpeg); */
+            transform: rotateY(180deg);
+            /* Posiciona a parte de trás já virada */
+            height: auto;
+            text-align: center;
+        }
+
+        .card-front h2 {
+            color: #fff;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-back h2 {
+            position: relative;
+            color: #e91e63;
+            margin-bottom: 400px;
+            font-size: 2.5em;
+        }
+
+        .card-back p {
+            position: relative;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 5px 0;
+            color: #fff;
+        }
+
+        .card-back-text {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card-back-img img {
+            position: relative;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            /* Sombra para a imagem */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-container">
+        <div class="card" onclick="flipCard()">
+            <div class="card-front">
+                <h2>Clique em mim! ❤️</h2>
+            </div>
+            <div class="card-back">
+                <div class="card-back-img">
+                    <img src="WhatsApp Image 2025-08-20 at 20.30.36.jpeg" alt="">
+                </div>
+                <div class="card-back-text">
+
+                    <h2>Parabéns!</h2>
+                    <p>Obrigado por ser a pessoa mais incrível da minha vida.</p>
+                    <p>Com todo meu amor,</p>
+                    <p>Seu Eterno Namorado</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function flipCard() {
+            const card = document.querySelector('.card');
+            card.classList.toggle('is-flipped');
+        }
+    </script>
+</body>
+
+</html>
